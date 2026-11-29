@@ -30,10 +30,16 @@ export const Header: React.FC = () => {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             <Link 
-              href="#comparison" 
+              href="#how-it-works" 
               className="text-sm text-[#1d1d1f] hover:text-[#06B6D4] transition-colors duration-200 font-normal"
             >
-              Comparison
+              How it works
+            </Link>
+            <Link 
+              href="#integrations" 
+              className="text-sm text-[#1d1d1f] hover:text-[#06B6D4] transition-colors duration-200 font-normal"
+            >
+              Integrations
             </Link>
             <Link 
               href="#pricing" 
@@ -53,7 +59,7 @@ export const Header: React.FC = () => {
               size="sm"
               className="ml-4"
             >
-              Fill My Calendar
+              Book a demo
             </Button>
           </div>
           
@@ -82,11 +88,11 @@ export const Header: React.FC = () => {
               How it works
             </Link>
             <Link 
-              href="#comparison" 
+              href="#integrations" 
               className="block text-sm text-[#1d1d1f] hover:text-[#06B6D4] transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
-              Comparison
+              Integrations
             </Link>
             <Link 
               href="#pricing" 
@@ -109,7 +115,7 @@ export const Header: React.FC = () => {
                 size="sm"
                 className="w-full"
               >
-                Book your free calendar audit
+                Book a demo
               </Button>
             </div>
           </div>

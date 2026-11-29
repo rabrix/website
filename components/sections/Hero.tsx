@@ -1,165 +1,97 @@
-'use client';
-
 import React from 'react';
-import { Button } from '@/components/ui/Button';
-import { motion } from 'framer-motion';
-import { ArrowDown, TrendingDown, Clock } from 'lucide-react';
+import Image from 'next/image';
+import { Phone } from 'lucide-react';
+import { Container } from '@/components/ui/Container';
+import { Button, demoUrl } from '@/components/ui/Button';
+import { Words } from '@/components/ui/Words';
+// Photo: Dawid Tkocz on Unsplash (Unsplash License)
+import marina from '@/public/images/dubai-marina-sunset.jpg';
 
-export const Hero: React.FC = () => {
-  const calendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || '#';
-  
-  return (
-    <section className="relative bg-gradient-to-b from-white via-white to-gray-50/30 pt-8 md:pt-12 lg:pt-16 pb-16 md:pb-24 lg:pb-32 overflow-x-hidden">
-      {/* Enhanced background gradients with more depth */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-gradient-to-br from-[#06B6D4]/10 via-[#06B6D4]/5 to-transparent rounded-full blur-3xl" />
-        <div className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-gradient-to-br from-[#06B6D4]/10 via-[#06B6D4]/5 to-transparent rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-t from-[#06B6D4]/5 to-transparent rounded-full blur-3xl" />
-      </div>
-      
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center">
-          {/* Pain Point Hook - Red Gradient Design */}
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.43, 0.13, 0.23, 0.96] }}
-            className="mb-10"
-          >
-            <div className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-red-50/90 via-orange-50/80 to-red-50/90 border-2 border-red-200/60 px-6 py-3 shadow-lg backdrop-blur-sm">
-              <TrendingDown className="w-5 h-5 text-red-500 flex-shrink-0" />
-              <p className="text-base md:text-lg font-bold bg-gradient-to-r from-red-600 via-red-500 to-orange-600 bg-clip-text text-transparent">
-                Spending $500–$5,000/month on leads... <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">still getting empty calendars</span>
-              </p>
-            </div>
-          </motion.div>
+// The whole journey as three iOS notifications: reply, call, booking.
+const notifications = [
+  {
+    icon: <span className="flex h-full w-full items-center justify-center bg-[#25d366]">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logos/whatsapp.svg" alt="" className="h-5 w-5 brightness-0 invert" />
+    </span>,
+    title: 'Omar Khalid',
+    body: "Yes it's available, Ahmed. Is it to live in or as an investment?",
+    time: '10:41',
+  },
+  {
+    icon: <span className="flex h-full w-full items-center justify-center bg-[#34c759]"><Phone className="h-4 w-4 fill-white text-white" /></span>,
+    title: 'Omar Khalid',
+    body: 'Call · 4:12 · Picked up where the chat left off',
+    time: '2d ago',
+  },
+  {
+    icon: <span className="flex h-full w-full items-center justify-center bg-white p-1.5">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logos/googlecalendar.svg" alt="" className="h-full w-full" />
+    </span>,
+    title: 'Viewing: Marina Gate 2',
+    body: 'Sat 11:00 · Ahmed R. · Brief attached',
+    time: 'now',
+  },
+];
 
-          {/* Main Headline - Better Visual Treatment */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.43, 0.13, 0.23, 0.96] }}
-            className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-[-0.02em] mb-10 leading-[1.05] text-[#1d1d1f] max-w-5xl mx-auto"
-          >
-            Your leads aren't the problem.
-            <br />
-            <span className="relative inline-block">
-              <span className="gradient-premium">Your follow-up is.</span>
-              <motion.span
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.8, delay: 1 }}
-                className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-[#06B6D4] to-[#0891B2] rounded-full"
-              />
-            </span>
-          </motion.h1>
-
-          {/* Visual Separator */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="w-24 h-1 bg-gradient-to-r from-transparent via-[#06B6D4]/40 to-transparent mx-auto mb-8 rounded-full"
-          />
-
-          {/* Subhead - What Rabrix Does */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.43, 0.13, 0.23, 0.96] }}
-            className="mb-8 max-w-3xl mx-auto"
-          >
-            <p className="text-lg md:text-xl lg:text-2xl text-[#424245] leading-relaxed">
-            Rabrix generates fresh buyer leads, nurtures them automatically, and books only qualified buyer appointments straight onto your calendar.
-            </p>
-          </motion.div>
-
-          {/* One Line of Emotion */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25, ease: [0.43, 0.13, 0.23, 0.96] }}
-            className="mb-8 max-w-2xl mx-auto"
-          >
-            <p className="text-base md:text-lg text-[#86868b] italic">
-              No more chasing ghosts after <span className="text-red-500">14-hour days</span>.
-            </p>
-          </motion.div>
-
-          {/* $0 Upfront - Badge Style Design */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.43, 0.13, 0.23, 0.96] }}
-            className="mb-10 max-w-2xl mx-auto"
-          >
-            <div className="inline-flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-white/90 backdrop-blur-sm border border-[#06B6D4]/20 shadow-md">
-              <div className="flex items-center gap-2 flex-wrap justify-center">
-                <span className="text-xl md:text-2xl font-bold text-[#1d1d1f]">
-                  $0 upfront.
-                </span>
-                <span className="text-xl md:text-2xl font-bold text-[#06B6D4]">
-                  We take the risk.
-                </span>
-              </div>
-              <p className="text-xs md:text-sm font-semibold text-[#424245] text-center leading-tight max-w-md">
-                We only make money when buyer appointments show up on your calendar.
-              </p>
-              <div className="flex items-center gap-1.5 flex-wrap justify-center mt-1">
-                <span className="text-xs text-[#86868b]">No upfront setup fees</span>
-                <span className="text-[#86868b]">•</span>
-                <span className="text-xs text-[#86868b]">No retainers</span>
-                <span className="text-[#86868b]">•</span>
-                <span className="text-xs text-[#86868b]">No management fees</span>
-                <span className="text-[#86868b]">•</span>
-                <span className="text-xs font-medium text-[#06B6D4]">Just appointments</span>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* CTAs - Better Spacing */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5, ease: [0.43, 0.13, 0.23, 0.96] }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          >
-            <div className="flex flex-col items-center">
-              <motion.div
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.2 }}
-              >
-                <Button
-                  href={calendlyUrl}
-                  variant="primary"
-                  size="lg"
-                  className="text-lg px-8 py-3 shadow-[0_8px_24px_-8px_rgba(6,182,212,0.4)] hover:shadow-[0_12px_32px_-8px_rgba(6,182,212,0.5)] transition-all"
-                >
-                  Fill My Calendar
-                </Button>
-              </motion.div>
-              <p className="text-xs text-[#86868b] mt-2">
-                Book your free calendar audit
-              </p>
-            </div>
-            <motion.div
-              whileHover={{ y: -2 }}
-              transition={{ duration: 0.2 }}
-            >
-              <Button
-                href="#without-rabrix"
-                variant="text"
-                size="lg"
-                className="text-base group"
-              >
-                See your day without Rabrix
-                <ArrowDown className="inline-block ml-2 w-4 h-4 group-hover:translate-y-1 transition-transform" />
-              </Button>
-            </motion.div>
-          </motion.div>
+export const Hero: React.FC = () => (
+  <section className="pb-20 pt-14 md:pb-28 md:pt-20">
+    <Container>
+      <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-end">
+        <h1 className="text-[44px] font-normal leading-[1.02] tracking-[-0.045em] text-ink sm:text-[60px] lg:text-[76px]">
+          <Words text="Every enquiry answered. Every viewing booked." load />
+        </h1>
+        <div className="rise lg:pb-3" style={{ '--d': '0.6s' } as React.CSSProperties}>
+          <p className="max-w-md text-[18px] leading-relaxed text-ink-2">
+            Rabrix chats, calls and follows up with every portal and Meta lead in the buyer&apos;s language, until the
+            viewing is in your agent&apos;s calendar.
+          </p>
+          <Button href={demoUrl} arrow className="mt-8">
+            Book a demo
+          </Button>
         </div>
       </div>
-    </section>
-  );
-};
+    </Container>
+
+    <Container size="wide" className="mt-14 md:mt-20">
+      <div className="relative">
+        <div className="relative h-[380px] overflow-clip rounded-[28px] md:h-[620px]">
+          <Image
+            src={marina}
+            alt="Dubai Marina towers at sunset with a yacht on the water"
+            fill
+            priority
+            placeholder="blur"
+            sizes="(min-width: 1280px) 1216px, 100vw"
+            className="hero-zoom object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+          <p className="absolute bottom-6 left-6 hidden text-[13px] text-white/80 md:block">Dubai Marina · 6:42 pm</p>
+        </div>
+
+        <ul
+          className="relative z-10 mx-auto -mt-28 w-[92%] max-w-[380px] space-y-2.5 md:absolute md:right-10 md:top-10 md:mt-0 md:w-[360px]"
+          aria-label="Example notifications: WhatsApp reply, follow-up call, viewing booked"
+        >
+          {notifications.map((n, i) => (
+            <li
+              key={n.title + n.time}
+              className="rise flex items-start gap-3 rounded-[22px] bg-white/95 p-3 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.45)] ring-1 ring-black/5 backdrop-blur-xl"
+              style={{ '--d': `${0.9 + i * 0.8}s` } as React.CSSProperties}
+            >
+              <span className="h-9 w-9 shrink-0 overflow-hidden rounded-[9px]">{n.icon}</span>
+              <div className="min-w-0 flex-1">
+                <p className="flex justify-between gap-2 text-[13px] font-semibold text-black">
+                  {n.title}
+                  <span className="shrink-0 font-normal text-[#8a8a8e]">{n.time}</span>
+                </p>
+                <p className="text-[13px] leading-snug text-[#3a3a3c]">{n.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Container>
+  </section>
+);

@@ -1,41 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #ffffff;
-  --color-foreground: #1d1d1f;
-  
-  /* Rabrix Brand Colors - Teal */
-  --color-rabrix-teal: #06B6D4;
-  --color-rabrix-teal-dark: #0891B2;
-  --color-rabrix-teal-light: #E0F7FB;
-  
-  /* Typography */
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-}
+  /* Rabrix palette: white, Apple-style greys, brand teal, Dubai sand */
+  --color-ink: #1d1d1f;
+  --color-ink-2: #424245;
+  --color-mute: #86868b;
+  --color-line: #ebe6dc;
+  --color-paper: #ffffff;
+  --color-sand: #faf6ef;
+  --color-dune: #f3ebdd;
+  --color-gold: #b08a4e;
+  --color-accent: #06b6d4;
+  --color-accent-ink: #0891b2;
 
-/* Premium teal accent - simplified for premium aesthetic */
-.gradient-premium {
-  /* Subtle teal gradient or solid teal */
-  background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent;
-}
-
-.gradient-premium-alt {
-  /* Alternative teal variant */
-  background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+  --font-sans: var(--font-albert), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -43,73 +21,80 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
 }
 
 body {
-  margin: 0;
-  padding: 0;
-  background: #ffffff;
-  color: #1d1d1f;
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
-  font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: -0.011em;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  letter-spacing: -0.01em;
   overflow-x: hidden;
-  width: 100%;
-  max-width: 100vw;
 }
 
-/* Smooth scroll behavior */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
+::selection { background: var(--color-accent); color: #fff; }
 
-/* Focus styles for accessibility */
 *:focus-visible {
-  outline: 2px solid #06B6D4;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* Selection styles */
-::selection {
-  background-color: rgba(6, 182, 212, 0.2);
-  color: #1d1d1f;
+/* Native <details> accordion: hide default marker */
+summary::-webkit-details-marker { display: none; }
+
+/* Hero chat plays in: each bubble uses --d for its delay */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0s); }
+
+/* Headline words rise out of a clipped line (see components/ui/Words.tsx) */
+@keyframes wordup { from { transform: translateY(105%); } to { transform: none; } }
+.word, .word-load { display: inline-block; }
+.word-load { animation: wordup 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 60ms + 80ms); }
+
+/* Scroll reveal, CSS only; browsers without view timelines just show content */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+  /* Hero photo settles from a slight zoom as you scroll past it */
+  @keyframes settle { from { transform: scale(1.12); } to { transform: scale(1); } }
+  .hero-zoom { animation: settle linear both; animation-timeline: view(); animation-range: cover 0% cover 60%; }
+  /* Statement: words fill in reading order across one shared view timeline (~31 words) */
+  .statement { view-timeline-name: --statement; }
+  @keyframes fillin { from { color: rgb(29 29 31 / 0.14); } to { color: var(--color-ink); } }
+  .fill {
+    animation: fillin linear both;
+    animation-timeline: --statement;
+    animation-range: cover calc(18% + var(--i) * 1.3%) cover calc(22% + var(--i) * 1.3%);
+  }
+  .word {
+    animation: wordup linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i) * 3%) entry calc(55% + var(--i) * 3%);
+  }
+  /* Teal timeline line draws itself as it scrolls in */
+  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .draw { transform-origin: left; animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+  /* Full-bleed photo drifts slower than the page */
+  @keyframes drift { from { transform: translateY(-10%) scale(1.15); } to { transform: translateY(10%) scale(1.15); } }
+  .parallax { animation: drift linear both; animation-timeline: view(); }
 }
 
-/* Performance optimizations for mobile */
-@media (max-width: 768px) {
-  /* Reduce backdrop-blur on mobile for better performance */
-  .backdrop-blur-xl {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-  
-  .backdrop-blur-sm {
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-  }
-  
-  /* Reduce blur on gradient overlays */
-  .blur-3xl {
-    filter: blur(40px);
-  }
+/* Greeting cycle in the languages band: 6 words, 2.5s each */
+@keyframes cycle {
+  0% { opacity: 0; transform: translateY(0.25em); }
+  3%, 13% { opacity: 1; transform: none; }
+  16.6%, 100% { opacity: 0; transform: translateY(-0.25em); }
 }
+.cycle-word { opacity: 0; animation: cycle 15s cubic-bezier(0.2, 0.7, 0.2, 1) infinite; animation-delay: calc(var(--i) * 2.5s); }
+.cycle-word:first-child { opacity: 1; }
 
-/* Reduce motion for users who prefer it */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

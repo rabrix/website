@@ -2,19 +2,18 @@ import { Metadata } from 'next';
 
 export const defaultMetadata: Metadata = {
   title: {
-    default: 'Rabrix - Automated Lead Qualification for Realtors',
+    default: 'Rabrix · AI lead conversion for Dubai real estate teams',
     template: '%s | Rabrix',
   },
-  description: 'We chase, qualify, and book your leads so you can just show up to buyer appointments already knowing who they are. Automated WhatsApp messaging, AI caller, and calendar booking for real estate professionals.',
+  description: 'Rabrix answers every Property Finder, Bayut and Meta lead on WhatsApp, qualifies it by chat and AI voice call, follows up 7–9 times and books meetings on your agents\' calendars. From AED 20 per lead.',
   keywords: [
-    'lead qualification',
-    'real estate leads',
-    'WhatsApp automation',
-    'AI caller',
-    'appointment booking',
-    'real estate CRM',
-    'lead management',
-    'realtor tools',
+    'Dubai real estate leads',
+    'Property Finder leads',
+    'Bayut leads',
+    'WhatsApp lead qualification',
+    'AI voice calling',
+    'real estate CRM UAE',
+    'brokerage lead management',
   ],
   authors: [{ name: 'Rabrix' }],
   creator: 'Rabrix',
@@ -30,24 +29,24 @@ export const defaultMetadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
+    locale: 'en_AE',
     url: '/',
     siteName: 'Rabrix',
-    title: 'Rabrix - Automated Lead Qualification for Realtors',
-    description: 'We chase, qualify, and book your leads so you can just show up to buyer appointments already knowing who they are.',
+    title: 'Rabrix · AI lead conversion for Dubai real estate teams',
+    description: 'Every lead answered, chased and booked. AI lead conversion for Dubai real estate teams.',
     images: [
       {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Rabrix - Automated Lead Qualification',
+        alt: 'Rabrix',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Rabrix - Automated Lead Qualification for Realtors',
-    description: 'We chase, qualify, and book your leads so you can just show up to buyer appointments already knowing who they are.',
+    title: 'Rabrix · AI lead conversion for Dubai real estate teams',
+    description: 'Every lead answered, chased and booked. AI lead conversion for Dubai real estate teams.',
     images: ['/og-image.jpg'],
   },
   robots: {
@@ -70,20 +69,20 @@ export const generateStructuredData = () => {
     name: 'Rabrix',
     url: process.env.NEXT_PUBLIC_SITE_URL || 'https://rabrix.com',
     logo: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://rabrix.com'}/logos/rabrix-logo.png`,
-    description: 'Automated lead qualification and appointment booking for real estate professionals',
+    description: 'AI lead conversion platform for Dubai real estate brokerages',
     sameAs: [],
   };
 
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    serviceType: 'Lead Qualification and Appointment Booking',
+    serviceType: 'Real estate lead qualification and meeting booking software',
     provider: {
       '@type': 'Organization',
       name: 'Rabrix',
     },
-    areaServed: 'US',
-    description: 'Automated WhatsApp messaging, AI caller, and calendar booking for real estate leads',
+    areaServed: { '@type': 'City', name: 'Dubai' },
+    description: 'WhatsApp qualification, AI voice calls, follow-ups and calendar booking for real estate leads in Dubai',
   };
 
   return {

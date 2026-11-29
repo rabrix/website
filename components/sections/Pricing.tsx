@@ -1,72 +1,78 @@
-'use client';
-
 import React from 'react';
-import { motion } from 'framer-motion';
+import { Check } from 'lucide-react';
+import { Container } from '@/components/ui/Container';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Button, demoUrl } from '@/components/ui/Button';
 
-export const Pricing: React.FC = () => {
-  return (
-    <section id="pricing" className="relative bg-gradient-to-b from-gray-50/30 to-white py-16 md:py-20 lg:py-24">
-      {/* Subtle divider */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
-      
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-            className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.02em] text-[#1d1d1f] mb-12"
+const included = [
+  'WhatsApp qualification as your agent’s assistant',
+  'Natural-voice calls when chat goes quiet',
+  '7–9 follow-ups per lead, stops at a clear no',
+  'Callbacks on the date the lead asks for',
+  'Meetings booked on agents’ calendars',
+  'Lead brief, summary and full transcript',
+];
+
+const plans = [
+  {
+    name: 'Pay as you go',
+    price: 'AED 20',
+    unit: 'per lead',
+    note: 'The easy way to start. No commitment, you only pay for the leads Rabrix works.',
+    cta: 'Start with pay as you go',
+    featured: false,
+  },
+  {
+    name: 'Team',
+    price: 'AED 2,000',
+    unit: 'per month',
+    note: 'One flat price for teams with steady lead flow, and the better deal once you pass 100 leads a month.',
+    cta: 'Book a demo',
+    featured: true,
+  },
+];
+
+export const Pricing: React.FC = () => (
+  <section id="pricing" className="scroll-mt-16 border-t border-line py-24 md:py-32">
+    <Container>
+      <SectionHeading
+        eyebrow="Pricing"
+        align="center"
+        title="Simple pricing. Nothing to work out."
+        lede="Both plans include everything Rabrix does. Not sure which suits your lead flow? We'll look at your numbers with you on the demo and recommend one."
+      />
+      <div className="reveal mx-auto mt-16 grid max-w-4xl gap-6 md:grid-cols-2">
+        {plans.map((p) => (
+          <div
+            key={p.name}
+            className={`flex flex-col rounded-lg bg-white p-7 text-ink md:p-8 ${p.featured ? 'border-2 border-accent/40 shadow-[0_24px_48px_-24px_rgba(6,182,212,0.35)]' : 'border border-line'}`}
           >
-            Simple, <span className="gradient-premium">transparent</span> model
-          </motion.h2>
-          
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
-            className="rounded-3xl border-2 border-[#06B6D4]/20 bg-gradient-to-br from-white via-[#06B6D4]/5 to-white backdrop-blur-sm md:backdrop-blur-xl p-8 md:p-10 lg:p-12 max-w-3xl mx-auto shadow-[0_8px_32px_-8px_rgba(6,182,212,0.15)] hover:shadow-[0_12px_40px_-8px_rgba(6,182,212,0.25)] transition-shadow duration-300"
-          >
-            <ul className="space-y-5 text-left mb-8">
-              <li className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#06B6D4] flex items-center justify-center mt-0.5">
-                  <span className="text-white text-xs font-bold">✓</span>
-                </div>
-                <span className="text-base md:text-lg text-[#424245] leading-relaxed pt-0.5">
-                  You cover your ad spend directly to the platform.
-                </span>
-              </li>
-              <li className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#06B6D4] flex items-center justify-center mt-0.5">
-                  <span className="text-white text-xs font-bold">✓</span>
-                </div>
-                <span className="text-base md:text-lg text-[#424245] leading-relaxed pt-0.5">
-                  You pay a simple monthly platform fee for Rabrix.
-                </span>
-              </li>
-              <li className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#06B6D4] flex items-center justify-center mt-0.5">
-                  <span className="text-white text-xs font-bold">✓</span>
-                </div>
-                <span className="text-base md:text-lg text-[#424245] leading-relaxed pt-0.5">
-                  You pay a straightforward fee per buyer appointment we put on your calendar.
-                </span>
-              </li>
-            </ul>
-            
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-              className="text-base md:text-lg text-[#86868b] text-center leading-relaxed"
-            >
-              On our call, we'll walk you through exact numbers for your market and goals.
-            </motion.p>
-          </motion.div>
-        </div>
+            <p className={`text-[15px] font-semibold ${p.featured ? 'text-accent-ink' : 'text-ink'}`}>
+              {p.name}
+            </p>
+            <p className="mt-6 flex items-baseline gap-2">
+              <span className="text-[48px] font-normal leading-none tracking-[-0.045em]">{p.price}</span>
+              <span className="text-[15px] text-mute">{p.unit}</span>
+            </p>
+            <p className="mb-10 mt-4 text-[15px] leading-relaxed text-ink-2">{p.note}</p>
+            <Button href={demoUrl} variant={p.featured ? 'primary' : 'secondary'} className="mt-auto w-full">
+              {p.cta}
+            </Button>
+          </div>
+        ))}
       </div>
-    </section>
-  );
-};
+      <div className="reveal mx-auto mt-12 max-w-4xl">
+        <p className="text-[15px] font-semibold text-ink">Both plans include</p>
+        <ul className="mt-5 grid gap-x-8 gap-y-3 text-[15px] sm:grid-cols-2">
+          {included.map((f) => (
+            <li key={f} className="flex gap-3">
+              <Check className="mt-1 h-4 w-4 shrink-0 text-accent-ink" aria-hidden />
+              <span className="text-ink-2">{f}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10 text-[13px] text-mute">Prices in UAE dirhams, excluding 5% VAT. No long-term contract.</p>
+      </div>
+    </Container>
+  </section>
+);

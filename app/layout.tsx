@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Albert_Sans } from "next/font/google";
 import "./globals.css";
 import { defaultMetadata, generateStructuredData } from "@/lib/seo";
 import { generateFAQSchema } from "@/lib/faq-schema";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-});
+const albert = Albert_Sans({ subsets: ["latin"], display: "swap", variable: "--font-albert" });
 
 export const metadata: Metadata = defaultMetadata;
 
@@ -21,9 +17,9 @@ export default function RootLayout({
 }>) {
   const structuredData = generateStructuredData();
   const faqSchema = generateFAQSchema();
-  
+
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={albert.variable}>
       <head>
         <script
           type="application/ld+json"
@@ -38,9 +34,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       </head>
-      <body className="antialiased bg-white text-[#1d1d1f] overflow-x-hidden">
+      <body className="antialiased">
         <Header />
-        <main className="overflow-x-hidden">{children}</main>
+        <main>{children}</main>
         <Footer />
       </body>
     </html>
